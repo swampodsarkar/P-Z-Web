@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primal Z - Heat • Run • Dominate</title>
+    <style>
+        /* --- Global Styles & Theme --- */
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+        :root {
+            --primary-color: #E53935; /* Red Accent */
+            --primary-dark: #B71C1C;
+            --background-color: #121212;
+            --surface-color: #1E1E1E;
+            --surface-light: #2A2A2A;
+            --text-color: #FFFFFF;
+            --text-secondary-color: #B0B0B0;
+            --border-color: #333333;
+            --success-color: #4CAF50;
+            --warning-color: #FF9800;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        /* --- UI Components --- */
+        button {
+            cursor: pointer;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+        }
+
+        .btn-primary:hover {
+            background-color: #F44336;
+        }
+        
+        .btn-secondary {
+            background-color: var(--surface-color);
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+             background-color: var(--primary-color);
+             color: var(--text-color);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            color: var(--text-color);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--text-secondary-color);
+            font-size: 0.9rem;
+        }
+
+        /* --- Navigation Bar --- */
+        nav {
+            background-color: var(--surface-color);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--primary-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 30px;
+            height: 30px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: var(--primary-color);
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .hamburger .bar {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            transition: 0.3s;
+        }
+
+        /* --- Page Sections --- */
+        .page {
+            display: none;
+            padding-top: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-color);
+            display: inline-block;
+        }
+
+        /* --- Authentication Forms --- */
+        .auth-container {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: var(--surface-color);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        .auth-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        .form-toggle {
+            text-align: center;
+            margin-top: 15px;
+        }
+        .form-toggle span {
+            color: var(--primary-color);
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* --- Home Page --- */
+        #announcement-banner {
+            background-color: var(--surface-color);
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        #announcement-banner img {
+            max-width: 150px;
+            border-radius: 5px;
+        }
+
+        .tournament-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+        .tournament-card {
+            background-color: var(--surface-color);
+            border-radius: 10px;
+            overflow: hidden;
+            border-left: 5px solid var(--primary-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .tournament-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        .card-banner {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+        .card-content {
+            padding: 15px;
+        }
+        .card-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        .card-details {
+            list-style: none;
+            padding: 10px 0;
+            font-size: 0.9em;
+        }
+        .card-details li { 
+            margin-bottom: 5px; 
+            display: flex;
+            justify-content: space-between;
+        }
+        .card-details strong { 
+            color: var(--text-secondary-color);
+            margin-right: 10px;
+        }
+        .slots-info {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin: 10px 0;
+            font-size: 0.9rem;
+        }
+        .slots-progress {
+            flex-grow: 1;
+            height: 8px;
+            background-color: var(--surface-light);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .slots-progress-fill {
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+        .countdown {
+            background-color: var(--surface-light);
+            padding: 10px;
+            text-align: center;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        .card-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        
+        /* --- Profile & Wallet Page --- */
+        .profile-container, .wallet-container {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+        .profile-info, .wallet-main {
+            flex: 1;
+            background-color: var(--surface-color);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .profile-pic-section {
+            text-align: center;
+            flex-basis: 250px;
+            background-color: var(--surface-color);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .wallet-balance {
+            text-align: center;
+            padding: 20px;
+            background: var(--surface-light);
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .wallet-balance h3 {
+            color: var(--text-secondary-color);
+        }
+        .wallet-balance p {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .transaction-history {
+            background-color: var(--surface-color);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .transaction-history table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .transaction-history th, .transaction-history td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .transaction-history th {
+            background-color: var(--surface-light);
+            color: var(--text-secondary-color);
+            font-weight: 500;
+        }
+        .status-pending { color: var(--warning-color); }
+        .status-approved { color: var(--success-color); }
+        .status-rejected { color: var(--primary-color); }
+
+        /* --- Modals --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.7);
+        }
+        .modal-content {
+            background-color: var(--surface-color);
+            margin: 10% auto;
+            padding: 25px;
+            border: 1px solid var(--border-color);
+            width: 90%;
+            max-width: 500px;
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        .close-btn {
+            color: #aaa;
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* --- Toast Notifications --- */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 5px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1002;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 30px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* --- Loading Spinner --- */
+        .spinner {
+            border: 3px solid var(--surface-light);
+            border-top: 3px solid var(--primary-color);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .tournament-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--surface-color);
+                padding: 20px 0;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .nav-links a {
+                text-align: center;
+                width: 100%;
+                padding: 12px 20px;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .hamburger.active .bar:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+            .hamburger.active .bar:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+            
+            .profile-container, .wallet-container {
+                flex-direction: column;
+            }
+            
+            .profile-pic-section {
+                flex-basis: auto;
+            }
+            
+            #announcement-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .card-actions {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.5em;
+            }
+            
+            .auth-container {
+                margin: 20px auto;
+                padding: 20px;
+            }
+            
+            .tournament-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .wallet-balance p {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <span class="logo-icon">PZ</span>
+            Primal Z
+        </div>
+        <div class="nav-links">
+            <a href="#" class="nav-link" data-page="home-page">Home</a>
+            <a href="#" class="nav-link" data-page="tournaments-page">Tournaments</a>
+            <a href="#" class="nav-link auth-required" data-page="wallet-page" style="display: none;">Wallet</a>
+            <a href="#" class="nav-link auth-required" data-page="profile-page" style="display: none;">Profile</a>
+            <a href="#" class="nav-link" id="login-nav-btn" data-page="auth-page">Login</a>
+            <a href="#" class="nav-link auth-required" id="logout-btn" style="display: none;">Logout</a>
+        </div>
+        <div class="hamburger">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="auth-page" class="page">
+            <div class="auth-container" id="login-container">
+                <h2>Login to Primal Z</h2>
+                <form id="login-form">
+                    <input type="email" id="login-email" placeholder="Email" required>
+                    <input type="password" id="login-password" placeholder="Password" required>
+                    <button type="submit" class="btn-primary" style="width:100%;">Login</button>
+                </form>
+                <p class="form-toggle">Don't have an account? <span id="show-register">Register here</span></p>
+            </div>
+            <div class="auth-container" id="register-container" style="display: none;">
+                <h2>Create Account</h2>
+                <form id="register-form">
+                    <input type="text" id="register-username" placeholder="Username" required>
+                    <input type="email" id="register-email" placeholder="Email" required>
+                    <input type="password" id="register-password" placeholder="Password" required>
+                    <button type="submit" class="btn-primary" style="width:100%;">Register</button>
+                </form>
+                <p class="form-toggle">Already have an account? <span id="show-login">Login here</span></p>
+            </div>
+        </div>
+
+        <div id="home-page" class="page active">
+            <div id="announcement-banner">
+                <!-- Announcement content will be loaded dynamically -->
+            </div>
+            <h2 class="section-title">Upcoming Tournaments</h2>
+            <div id="tournament-list" class="tournament-grid">
+                <!-- Tournament cards will be loaded dynamically -->
+            </div>
+        </div>
+        
+        <div id="tournaments-page" class="page">
+             <h2 class="section-title">All Tournaments</h2>
+             <div id="all-tournament-list" class="tournament-grid">
+                <!-- All tournament cards will be loaded dynamically -->
+             </div>
+        </div>
+
+        <div id="wallet-page" class="page">
+             <h2 class="section-title">My Wallet</h2>
+             <div class="wallet-container">
+                 <div class="wallet-main">
+                     <div class="wallet-balance">
+                         <h3>Current Balance</h3>
+                         <p id="wallet-balance-display">৳0</p>
+                     </div>
+                     <div class="wallet-actions">
+                         <h3>Deposit Money</h3>
+                         <form id="deposit-form">
+                             <p style="font-size:0.9em; margin-bottom:10px;">Send money to our agent at <strong>01767882562</strong> via your preferred method, then submit the transaction details below.</p>
+                             <input type="number" id="deposit-amount" placeholder="Amount (৳)" required>
+                             <select id="deposit-method" required>
+                                 <option value="Bkash">Bkash</option>
+                                 <option value="Nagad">Nagad</option>
+                                 <option value="Rocket">Rocket</option>
+                             </select>
+                             <input type="text" id="deposit-trxid" placeholder="Transaction ID (TrxID)" required>
+                             <button type="submit" class="btn-primary">Request Deposit</button>
+                         </form>
+                         <hr style="border-color: var(--border-color); margin: 20px 0;">
+                         <h3>Withdraw Money</h3>
+                         <form id="withdraw-form">
+                            <p style="font-size:0.9em; margin-bottom:10px;">Minimum withdrawal is 50৳. Funds will be sent within 24 hours of approval.</p>
+                             <input type="number" id="withdraw-amount" placeholder="Amount (৳)" min="50" required>
+                             <select id="withdraw-method" required>
+                                 <option value="Bkash">Bkash</option>
+                                 <option value="Nagad">Nagad</option>
+                                 <option value="Rocket">Rocket</option>
+                             </select>
+                             <input type="text" id="withdraw-number" placeholder="Your Phone Number" required>
+                             <button type="submit" class="btn-primary">Request Withdrawal</button>
+                         </form>
+                     </div>
+                 </div>
+                 <div class="transaction-history" style="flex:1;">
+                    <h3>Transaction History</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transaction-history-body">
+                            <!-- Transaction history will be loaded dynamically -->
+                        </tbody>
+                    </table>
+                 </div>
+             </div>
+        </div>
+
+        <div id="profile-page" class="page">
+            <h2 class="section-title">My Profile</h2>
+            <div class="profile-container">
+                <div class="profile-pic-section">
+                    <img src="https://i.ibb.co/61HvywN/default-avatar.png" alt="Profile Picture" class="profile-pic" id="profile-pic-display">
+                    <input type="file" id="profile-pic-upload" accept="image/*" style="display:none;">
+                    <button class="btn-secondary" onclick="document.getElementById('profile-pic-upload').click();">Upload New Picture</button>
+                </div>
+                <div class="profile-info">
+                    <h3>Update Your Information</h3>
+                    <form id="profile-update-form">
+                        <label for="profile-username">Username</label>
+                        <input type="text" id="profile-username" disabled>
+                        
+                        <label for="profile-email">Email</label>
+                        <input type="email" id="profile-email" disabled>
+                        
+                        <label for="profile-ign">In-Game Name (IGN)</label>
+                        <input type="text" id="profile-ign" placeholder="e.g., PRIMALxP1">
+                        
+                        <label for="profile-phone">Phone Number</label>
+                        <input type="tel" id="profile-phone" placeholder="e.g., 017XXXXXXXX">
+                        
+                        <label for="profile-bio">Bio</label>
+                        <input type="text" id="profile-bio" placeholder="e.g., Free Fire Lover">
+                        
+                        <button type="submit" class="btn-primary">Save Changes</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="rules-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="modal-tournament-name">Tournament Rules</h2>
+            <div id="modal-tournament-details" style="margin-bottom: 15px;"></div>
+            <h3>Rules & Regulations</h3>
+            <p id="modal-tournament-rules"></p>
+        </div>
+    </div>
+    
+    <div id="toast" style="visibility: hidden;">
+        Notification Message
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+        // --- FIREBASE CONFIG ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyCwpylnjqWQLBpgoiStlrE01o95aKP3JSY",
+            authDomain: "chat-2-me-c3213.firebaseapp.com",
+            databaseURL: "https://chat-2-me-c3213-default-rtdb.firebaseio.com",
+            projectId: "chat-2-me-c3213",
+            storageBucket: "chat-2-me-c3213.firebasestorage.app",
+            messagingSenderId: "302872350523",
+            appId: "1:302872350523:web:e2c911cecc259fc532311e",
+        };
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.database();
+
+        // --- IMGBB API KEY ---
+        const imgbbApiKey = "fe3e06e5bbecab856c63cf7e6a50a251";
+
+        // --- GLOBAL VARIABLES ---
+        let currentUser = null;
+        let userData = null;
+
+        // --- UI ELEMENTS ---
+        const pages = document.querySelectorAll('.page');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const authRequiredLinks = document.querySelectorAll('.auth-required');
+        const loginNavBtn = document.getElementById('login-nav-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+        const hamburger = document.querySelector('.hamburger');
+        
+        // --- HELPER FUNCTIONS ---
+        const showToast = (message, isError = false) => {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.style.backgroundColor = isError ? '#E53935' : '#4CAF50';
+            toast.style.visibility = 'visible';
+            setTimeout(() => { toast.style.visibility = 'hidden'; }, 3000);
+        };
+
+        const formatDate = (dateString) => {
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString(undefined, options);
+        };
+
+        const showPage = (pageId) => {
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            navLinks.forEach(link => {
+                link.classList.toggle('active', link.dataset.page === pageId);
+            });
+            // Close mobile nav menu on click
+            document.querySelector('.nav-links').classList.remove('active');
+            hamburger.classList.remove('active');
+        };
+
+        const uploadImageToImgBB = async (file) => {
+            const formData = new FormData();
+            formData.append('image', file);
+            try {
+                const res = await fetch(`https://api.imgbb.com/1/upload?key=${imgbbApiKey}`, { method: 'POST', body: formData });
+                const data = await res.json();
+                if (data.success) {
+                    return data.data.url;
+                } else {
+                    throw new Error('Image upload failed');
+                }
+            } catch (error) {
+                showToast('Error uploading image. Please try again.', true);
+                return null;
+            }
+        };
+
+        // --- AUTHENTICATION STATE OBSERVER ---
+        auth.onAuthStateChanged(async user => {
+            if (user) {
+                currentUser = user;
+                // User is signed in
+                authRequiredLinks.forEach(el => el.style.display = 'block');
+                loginNavBtn.style.display = 'none';
+                logoutBtn.style.display = 'block';
+                
+                // Fetch user data from database
+                const userRef = db.ref('Users/' + user.uid);
+                userRef.on('value', (snapshot) => {
+                    userData = snapshot.val();
+                    if (userData) {
+                        updateUIForLoggedInUser();
+                    }
+                });
+
+                if (!document.querySelector('.page.active') || document.getElementById('auth-page').classList.contains('active')) {
+                    showPage('home-page');
+                }
+            } else {
+                // User is signed out
+                currentUser = null;
+                userData = null;
+                authRequiredLinks.forEach(el => el.style.display = 'none');
+                loginNavBtn.style.display = 'block';
+                logoutBtn.style.display = 'none';
+                showPage('home-page');
+            }
+            loadAnnouncements();
+            loadTournaments();
+        });
+
+        // --- UI UPDATE FUNCTIONS ---
+        const updateUIForLoggedInUser = () => {
+            if (!userData) return;
+            // Update profile page
+            document.getElementById('profile-pic-display').src = userData.profilePic || 'https://i.ibb.co/61HvywN/default-avatar.png';
+            document.getElementById('profile-username').value = userData.username;
+            document.getElementById('profile-email').value = userData.email;
+            document.getElementById('profile-ign').value = userData.ign || '';
+            document.getElementById('profile-phone').value = userData.phone || '';
+            document.getElementById('profile-bio').value = userData.bio || '';
+            
+            // Update wallet page
+            document.getElementById('wallet-balance-display').textContent = `৳${userData.balance || 0}`;
+            loadTransactionHistory();
+        };
+
+        // --- DATA FETCHING & RENDERING ---
+        const loadAnnouncements = () => {
+            const announcementsRef = db.ref('Announcements').limitToLast(1);
+            announcementsRef.on('value', snapshot => {
+                const banner = document.getElementById('announcement-banner');
+                if (!snapshot.exists()) {
+                    banner.innerHTML = '<p>Welcome to Primal Z! Stay tuned for announcements.</p>';
+                    return;
+                }
+                snapshot.forEach(childSnapshot => {
+                    const announcement = childSnapshot.val();
+                    banner.innerHTML = `
+                        ${announcement.image ? `<img src="${announcement.image}" alt="Announcement">` : ''}
+                        <div>
+                            <h4>Announcement</h4>
+                            <p>${announcement.text}</p>
+                        </div>
+                    `;
+                });
+            });
+        };
+
+        const loadTournaments = () => {
+            const tournamentsRef = db.ref('Tournaments');
+            tournamentsRef.on('value', snapshot => {
+                const tournamentList = document.getElementById('tournament-list');
+                const allTournamentList = document.getElementById('all-tournament-list');
+                tournamentList.innerHTML = '';
+                allTournamentList.innerHTML = '';
+                
+                if (!snapshot.exists()) {
+                     const noTournamentsHTML = '<p>No tournaments scheduled right now. Check back soon!</p>';
+                     tournamentList.innerHTML = noTournamentsHTML;
+                     allTournamentList.innerHTML = noTournamentsHTML;
+                     return;
+                }
+                
+                // Create an array to sort tournaments by date
+                const tournamentsArray = [];
+                snapshot.forEach(childSnapshot => {
+                    tournamentsArray.push({
+                        id: childSnapshot.key,
+                        ...childSnapshot.val()
+                    });
+                });
+                
+                // Sort tournaments by date (soonest first)
+                tournamentsArray.sort((a, b) => {
+                    const dateA = new Date(`${a.date}T${a.time}`);
+                    const dateB = new Date(`${b.date}T${b.time}`);
+                    return dateA - dateB;
+                });
+                
+                // Render tournament cards
+                tournamentsArray.forEach(tournament => {
+                    const tournamentId = tournament.id;
+                    // Fix: Use totalSlots instead of slots
+                    const totalSlots = tournament.totalSlots || tournament.slots || 0;
+                    const currentParticipants = tournament.participants ? Object.keys(tournament.participants).length : 0;
+                    const slotsAvailable = totalSlots - currentParticipants;
+                    const slotsPercentage = (currentParticipants / totalSlots) * 100;
+                    
+                    const isJoined = userData && userData.joinedTournaments && userData.joinedTournaments.includes(tournamentId);
+                    const hasBalance = userData && userData.balance >= tournament.entryFee;
+                    const isFull = slotsAvailable <= 0;
+                    const joinButtonState = !currentUser ? 'disabled' : 
+                                          (isJoined ? 'disabled' : 
+                                          (isFull ? 'disabled' : 
+                                          (!hasBalance ? 'disabled' : '')));
+                    const joinButtonText = !currentUser ? 'Login to Join' : 
+                                         (isJoined ? '✅ Joined' : 
+                                         (isFull ? 'Tournament Full' : 
+                                         (!hasBalance ? 'Insufficient Balance' : 'Join Now')));
+
+                    const cardHTML = `
+                        <div class="tournament-card" data-id="${tournamentId}">
+                            <img src="${tournament.image || 'https://via.placeholder.com/400x200?text=Primal+Z+Tournament'}" alt="${tournament.name}" class="card-banner">
+                            <div class="card-content">
+                                <h3>${tournament.name}</h3>
+                                <ul class="card-details">
+                                    <li><strong>Organizer:</strong> ${tournament.organizer}</li>
+                                    <li><strong>Type:</strong> ${tournament.matchType}</li>
+                                    <li><strong>Date:</strong> ${tournament.date} at ${tournament.time}</li>
+                                    <li><strong>Prize Pool:</strong> ৳${tournament.prizePool}</li>
+                                    <li><strong>Entry Fee:</strong> ৳${tournament.entryFee}</li>
+                                    <li><strong>Slots:</strong> ${currentParticipants}/${totalSlots}</li>
+                                </ul>
+                                <div class="slots-info">
+                                    <span>${slotsAvailable} slots left</span>
+                                    <div class="slots-progress">
+                                        <div class="slots-progress-fill" style="width: ${slotsPercentage}%"></div>
+                                    </div>
+                                </div>
+                                <div class="countdown" id="countdown-${tournamentId}">Loading countdown...</div>
+                                <div class="card-actions">
+                                    <button class="btn-secondary show-rules-btn">Rules</button>
+                                    <button class="btn-primary join-btn" ${joinButtonState}>${joinButtonText}</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    tournamentList.innerHTML += cardHTML;
+                    allTournamentList.innerHTML += cardHTML;
+
+                    // Countdown Timer
+                    const countDownDate = new Date(`${tournament.date}T${tournament.time}`).getTime();
+                    const timerInterval = setInterval(() => {
+                        const now = new Date().getTime();
+                        const distance = countDownDate - now;
+                        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                        
+                        const countdownEl = document.getElementById(`countdown-${tournamentId}`);
+                        if(countdownEl){
+                            if (distance < 0) {
+                                clearInterval(timerInterval);
+                                countdownEl.innerHTML = "Tournament Started!";
+                            } else {
+                                countdownEl.innerHTML = `Starts In: ${days}d ${hours}h ${minutes}m ${seconds}s`;
+                            }
+                        }
+                    }, 1000);
+                });
+            });
+        };
+        
+        const loadTransactionHistory = () => {
+            if (!currentUser) return;
+            const historyBody = document.getElementById('transaction-history-body');
+            historyBody.innerHTML = '';
+
+            // Deposits
+            db.ref('Deposits').orderByChild('userId').equalTo(currentUser.uid).on('value', snapshot => {
+                snapshot.forEach(child => {
+                    const data = child.val();
+                    historyBody.innerHTML += `<tr>
+                        <td>Deposit</td>
+                        <td>৳${data.amount}</td>
+                        <td><span class="status-${data.status.toLowerCase()}">${data.status}</span></td>
+                        <td>${formatDate(data.date)}</td>
+                    </tr>`;
+                });
+            });
+
+            // Withdrawals
+            db.ref('Withdrawals').orderByChild('userId').equalTo(currentUser.uid).on('value', snapshot => {
+                snapshot.forEach(child => {
+                    const data = child.val();
+                    historyBody.innerHTML += `<tr>
+                        <td>Withdrawal</td>
+                        <td>৳${data.amount}</td>
+                        <td><span class="status-${data.status.toLowerCase()}">${data.status}</span></td>
+                        <td>${formatDate(data.date)}</td>
+                    </tr>`;
+                });
+            });
+        };
+
+        // --- EVENT LISTENERS ---
+
+        // Navigation
+        document.querySelector('.nav-links').addEventListener('click', e => {
+            if (e.target.classList.contains('nav-link') && e.target.dataset.page) {
+                e.preventDefault();
+                showPage(e.target.dataset.page);
+            }
+        });
+        
+        hamburger.addEventListener('click', () => {
+            document.querySelector('.nav-links').classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+
+        // Auth Form Toggling
+        document.getElementById('show-register').addEventListener('click', () => {
+            document.getElementById('login-container').style.display = 'none';
+            document.getElementById('register-container').style.display = 'block';
+        });
+        document.getElementById('show-login').addEventListener('click', () => {
+            document.getElementById('register-container').style.display = 'none';
+            document.getElementById('login-container').style.display = 'block';
+        });
+
+        // Auth Form Submissions
+        document.getElementById('register-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const username = document.getElementById('register-username').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+
+            auth.createUserWithEmailAndPassword(email, password)
+                .then(userCredential => {
+                    const user = userCredential.user;
+                    db.ref('Users/' + user.uid).set({
+                        username: username,
+                        email: email,
+                        balance: 0,
+                        joinedTournaments: [],
+                        profilePic: 'https://i.ibb.co/61HvywN/default-avatar.png'
+                    });
+                    showToast('Registration successful!');
+                })
+                .catch(error => showToast(error.message, true));
+        });
+
+        document.getElementById('login-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            auth.signInWithEmailAndPassword(email, password)
+                .then(() => showToast('Login successful!'))
+                .catch(error => showToast(error.message, true));
+        });
+
+        logoutBtn.addEventListener('click', e => {
+            e.preventDefault();
+            auth.signOut().then(() => showToast('Logged out successfully.'));
+        });
+
+        // Profile Update
+        document.getElementById('profile-pic-upload').addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const imageUrl = await uploadImageToImgBB(file);
+            if (imageUrl) {
+                db.ref('Users/' + currentUser.uid).update({ profilePic: imageUrl })
+                    .then(() => showToast('Profile picture updated!'))
+                    .catch(err => showToast(err.message, true));
+            }
+        });
+        
+        document.getElementById('profile-update-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const updates = {
+                ign: document.getElementById('profile-ign').value,
+                phone: document.getElementById('profile-phone').value,
+                bio: document.getElementById('profile-bio').value,
+            };
+            db.ref('Users/' + currentUser.uid).update(updates)
+                .then(() => showToast('Profile updated successfully!'))
+                .catch(err => showToast(err.message, true));
+        });
+        
+        // Wallet Forms
+        document.getElementById('deposit-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const depositData = {
+                userId: currentUser.uid,
+                amount: parseInt(document.getElementById('deposit-amount').value),
+                method: document.getElementById('deposit-method').value,
+                transactionId: document.getElementById('deposit-trxid').value,
+                status: 'Pending',
+                date: new Date().toISOString()
+            };
+            db.ref('Deposits').push(depositData)
+                .then(() => {
+                    showToast('Deposit request submitted for review.');
+                    e.target.reset();
+                })
+                .catch(err => showToast(err.message, true));
+        });
+
+        document.getElementById('withdraw-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const amount = parseInt(document.getElementById('withdraw-amount').value);
+            if (amount < 50) {
+                showToast('Minimum withdrawal amount is 50৳.', true);
+                return;
+            }
+            if (amount > userData.balance) {
+                showToast('Withdrawal amount exceeds your balance.', true);
+                return;
+            }
+            
+            const withdrawData = {
+                userId: currentUser.uid,
+                amount: amount,
+                method: document.getElementById('withdraw-method').value,
+                number: document.getElementById('withdraw-number').value,
+                status: 'Pending',
+                date: new Date().toISOString()
+            };
+            
+            // Deduct balance immediately and hold
+            const newBalance = userData.balance - amount;
+            db.ref('Users/' + currentUser.uid).update({ balance: newBalance });
+
+            db.ref('Withdrawals').push(withdrawData)
+                .then(() => {
+                    showToast('Withdrawal request submitted for review.');
+                    e.target.reset();
+                })
+                .catch(err => {
+                    // Revert balance if push fails
+                    db.ref('Users/' + currentUser.uid).update({ balance: userData.balance });
+                    showToast(err.message, true);
+                });
+        });
+
+        // Tournament Card Actions (using event delegation)
+        document.body.addEventListener('click', e => {
+            const card = e.target.closest('.tournament-card');
+            if (!card) return;
+            const tournamentId = card.dataset.id;
+            
+            // Show Rules
+            if (e.target.classList.contains('show-rules-btn')) {
+                db.ref('Tournaments/' + tournamentId).once('value', snapshot => {
+                    const tournament = snapshot.val();
+                    document.getElementById('modal-tournament-name').textContent = tournament.name;
+                    
+                    // Add tournament details to modal
+                    const totalSlots = tournament.totalSlots || tournament.slots || 0;
+                    const currentParticipants = tournament.participants ? Object.keys(tournament.participants).length : 0;
+                    
+                    const detailsHTML = `
+                        <div><strong>Date & Time:</strong> ${tournament.date} at ${tournament.time}</div>
+                        <div><strong>Prize Pool:</strong> ৳${tournament.prizePool}</div>
+                        <div><strong>Entry Fee:</strong> ৳${tournament.entryFee}</div>
+                        <div><strong>Slots:</strong> ${currentParticipants}/${totalSlots}</div>
+                    `;
+                    document.getElementById('modal-tournament-details').innerHTML = detailsHTML;
+                    
+                    document.getElementById('modal-tournament-rules').textContent = tournament.rules || "No specific rules provided for this tournament.";
+                    document.getElementById('rules-modal').style.display = 'block';
+                });
+            }
+            
+            // Join Tournament
+            if (e.target.classList.contains('join-btn') && !e.target.disabled) {
+                 if (!confirm("Are you sure you want to join this tournament? The entry fee will be deducted from your wallet.")) {
+                    return;
+                }
+                db.ref('Tournaments/' + tournamentId).once('value', snapshot => {
+                    const tournament = snapshot.val();
+                    const entryFee = tournament.entryFee;
+                    const newBalance = userData.balance - entryFee;
+
+                    // Check if tournament is full
+                    const totalSlots = tournament.totalSlots || tournament.slots || 0;
+                    const currentParticipants = tournament.participants ? Object.keys(tournament.participants).length : 0;
+                    if (currentParticipants >= totalSlots) {
+                        showToast('Tournament is already full!', true);
+                        return;
+                    }
+
+                    // Transactional update
+                    const updates = {};
+                    updates[`/Users/${currentUser.uid}/balance`] = newBalance;
+                    updates[`/Users/${currentUser.uid}/joinedTournaments/${userData.joinedTournaments ? userData.joinedTournaments.length : 0}`] = tournamentId;
+                    updates[`/Tournaments/${tournamentId}/participants/${currentParticipants}`] = currentUser.uid;
+
+                    db.ref().update(updates)
+                      .then(() => showToast('Successfully joined tournament!'))
+                      .catch(err => showToast('Failed to join. ' + err.message, true));
+                });
+            }
+        });
+
+        // Modal Close
+        document.querySelector('.modal .close-btn').addEventListener('click', () => {
+            document.getElementById('rules-modal').style.display = 'none';
+        });
+        window.addEventListener('click', e => {
+            if (e.target == document.getElementById('rules-modal')) {
+                document.getElementById('rules-modal').style.display = 'none';
+            }
+        });
+    });
+    </script>
+</body>
+</html>
